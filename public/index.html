@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battleship</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Join Screen -->
+    <div id="join-screen" class="screen">
+        <div class="container">
+            <h1>⚓ BATTLESHIP ⚓</h1>
+            <p>Enter a 4-digit code to join or create a game room</p>
+            <input type="text" id="room-code" maxlength="4" placeholder="0000" pattern="\d{4}">
+            <button id="join-btn">JOIN GAME</button>
+            <p id="join-error" class="error"></p>
+        </div>
+    </div>
+
+    <!-- Waiting Screen -->
+    <div id="waiting-screen" class="screen hidden">
+        <div class="container">
+            <h1>⚓ BATTLESHIP ⚓</h1>
+            <p>Room Code: <span id="display-room-code"></span></p>
+            <div class="loader"></div>
+            <p>Waiting for opponent to join...</p>
+        </div>
+    </div>
+
+    <!-- Rock Paper Scissors Screen -->
+    <div id="rps-screen" class="screen hidden">
+        <div class="container">
+            <h1>WHO ATTACKS FIRST?</h1>
+            <p>Choose your weapon!</p>
+            <div id="rps-choices">
+                <button class="rps-btn" data-choice="rock">
+                    <span class="rps-icon">🪨</span>
+                    <span class="rps-label">ROCK</span>
+                </button>
+                <button class="rps-btn" data-choice="paper">
+                    <span class="rps-icon">📄</span>
+                    <span class="rps-label">PAPER</span>
+                </button>
+                <button class="rps-btn" data-choice="scissors">
+                    <span class="rps-icon">✂️</span>
+                    <span class="rps-label">SCISSORS</span>
+                </button>
+            </div>
+            <div id="rps-status" class="hidden">
+                <div class="loader"></div>
+                <p>Waiting for opponent...</p>
+            </div>
+            <div id="rps-result" class="hidden">
+                <div class="rps-showdown">
+                    <div class="rps-player">
+                        <span>YOU</span>
+                        <span id="your-rps-choice" class="rps-icon large"></span>
+                    </div>
+                    <span class="vs">VS</span>
+                    <div class="rps-player">
+                        <span>ENEMY</span>
+                        <span id="opponent-rps-choice" class="rps-icon large"></span>
+                    </div>
+                </div>
+                <p id="rps-result-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Placement Screen -->
+    <div id="placement-screen" class="screen hidden">
+        <div class="container">
+            <h1>PLACE YOUR SHIPS</h1>
+            <p>Player <span id="player-number"></span> | <span id="first-attacker-info"></span></p>
+            <div class="placement-info">
+                <p>Click on your grid to place ships. Press <strong>R</strong> to rotate.</p>
+                <div id="ships-to-place">
+                    <div class="ship-indicator" data-size="4">
+                        <span class="ship-name">Battleship (4)</span>
+                        <div class="ship-preview size-4"></div>
+                    </div>
+                    <div class="ship-indicator" data-size="3">
+                        <span class="ship-name">Cruiser (3)</span>
+                        <div class="ship-preview size-3"></div>
+                    </div>
+                    <div class="ship-indicator" data-size="2">
+                        <span class="ship-name">Destroyer (2)</span>
+                        <div class="ship-preview size-2"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="grid-container">
+                <div id="placement-grid" class="grid"></div>
+            </div>
+            <p>Current: <span id="current-ship">Battleship (4 cells)</span> | Orientation: <span id="orientation">Horizontal</span></p>
+            <button id="confirm-placement" disabled>CONFIRM PLACEMENT</button>
+            <button id="reset-placement">RESET</button>
+        </div>
+    </div>
+
+    <!-- Battle Screen -->
+    <div id="battle-screen" class="screen hidden">
+        <div class="container battle-container">
+            <h1>⚓ BATTLE ⚓</h1>
+            <p id="turn-indicator">Waiting...</p>
+            <div class="boards">
+                <div class="board-section">
+                    <h3>YOUR FLEET</h3>
+                    <div id="your-grid" class="grid small"></div>
+                </div>
+                <div class="board-section">
+                    <h3>ENEMY WATERS</h3>
+                    <div id="enemy-grid" class="grid"></div>
+                </div>
+            </div>
+            <div id="game-log"></div>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="screen hidden">
+        <div class="container">
+            <h1 id="result-text">GAME OVER</h1>
+            <p id="result-message"></p>
+            <button id="play-again">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
