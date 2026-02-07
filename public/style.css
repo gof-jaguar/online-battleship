@@ -228,6 +228,17 @@ button:disabled {
 .ship-preview.size-3 { width: 60px; }
 .ship-preview.size-2 { width: 40px; }
 
+/* Rotate Button */
+#rotate-btn {
+    background: linear-gradient(135deg, #e67e22, #d35400);
+    font-size: 1.1rem;
+    padding: 12px 30px;
+}
+
+#rotate-btn:hover {
+    box-shadow: 0 10px 30px rgba(230, 126, 34, 0.4);
+}
+
 /* Battle Screen */
 .battle-container {
     max-width: 1200px;

@@ -367,6 +367,6 @@ function handleDisconnect(ws) {
     rooms.delete(roomCode);
 }
 
-server.listen(PORT, () => {
-    console.log(`Battleship server running on http://localhost:${PORT}`);
+server.listen(PORT, '0.0.0.0', () => {
+    console.log(`Battleship server running on port ${PORT}`);
 });

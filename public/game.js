@@ -46,6 +46,7 @@ function setupEventListeners() {
     });
     document.getElementById('confirm-placement').addEventListener('click', confirmPlacement);
     document.getElementById('reset-placement').addEventListener('click', resetPlacement);
+    document.getElementById('rotate-btn').addEventListener('click', toggleRotation);
     document.getElementById('play-again').addEventListener('click', () => location.reload());
 
     // RPS button listeners
@@ -56,8 +57,7 @@ function setupEventListeners() {
     // Rotate ship with R key
     document.addEventListener('keydown', (e) => {
         if (e.key === 'r' || e.key === 'R') {
-            isHorizontal = !isHorizontal;
-            document.getElementById('orientation').textContent = isHorizontal ? 'Horizontal' : 'Vertical';
+            toggleRotation();
         }
     });
 }
@@ -518,6 +518,11 @@ function resetRPSScreen() {
         btn.disabled = false;
         btn.classList.remove('selected');
     });
+}
+
+function toggleRotation() {
+    isHorizontal = !isHorizontal;
+    document.getElementById('orientation').textContent = isHorizontal ? 'Horizontal' : 'Vertical';
 }
 
 // Utility
